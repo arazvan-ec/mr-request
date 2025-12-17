@@ -1,0 +1,74 @@
+{
+  "name": "mr-analyzer",
+  "version": "1.0.0",
+  "description": "Analyze Merge Request (GitLab) and Pull Request (Bitbucket) comments against SOLID, DDD, and Hexagonal Architecture principles",
+  "author": "MR Analyzer Team",
+  "repository": "https://github.com/mr-analyzer/mr-analyzer-plugin",
+  "license": "MIT",
+  "engines": {
+    "claude-code": ">=1.0.0"
+  },
+  "commands": [
+    {
+      "name": "analyze-mr",
+      "description": "Analyze MR/PR comments and generate implementation plan",
+      "file": "commands/analyze-mr.md"
+    },
+    {
+      "name": "mr-init",
+      "description": "Initialize MR Analyzer configuration for current project",
+      "file": "commands/mr-init.md"
+    }
+  ],
+  "agents": [
+    {
+      "name": "architecture-reviewer",
+      "description": "Reviews code changes against SOLID, DDD, and Hexagonal Architecture principles",
+      "file": "agents/architecture-reviewer.md"
+    },
+    {
+      "name": "comment-analyst",
+      "description": "Analyzes and classifies MR/PR comments",
+      "file": "agents/comment-analyst.md"
+    }
+  ],
+  "skills": [
+    {
+      "name": "mr-analyzer",
+      "description": "Core skill for MR/PR analysis workflow",
+      "path": "skills/mr-analyzer"
+    },
+    {
+      "name": "git-context-detector",
+      "description": "Detects git context (provider, project, branch)",
+      "path": "skills/git-context-detector"
+    }
+  ],
+  "mcp": {
+    "servers": [
+      {
+        "name": "mcp-gitlab",
+        "path": "packages/mcp-gitlab",
+        "description": "GitLab MCP server for MR operations"
+      },
+      {
+        "name": "mcp-bitbucket",
+        "path": "packages/mcp-bitbucket",
+        "description": "Bitbucket MCP server for PR operations"
+      }
+    ]
+  },
+  "configuration": {
+    "envFile": ".env",
+    "requiredEnvVars": [
+      "MR_PROVIDER"
+    ],
+    "optionalEnvVars": [
+      "GITLAB_TOKEN",
+      "GITLAB_URL",
+      "BITBUCKET_USERNAME",
+      "BITBUCKET_APP_PASSWORD",
+      "BITBUCKET_URL"
+    ]
+  }
+}

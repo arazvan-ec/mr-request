@@ -1,0 +1,23 @@
+{
+  "mcpServers": {
+    "mcp-gitlab": {
+      "command": "node",
+      "args": ["packages/mcp-gitlab/dist/index.js"],
+      "env": {
+        "GITLAB_TOKEN": "${GITLAB_TOKEN}",
+        "GITLAB_URL": "${GITLAB_URL:-https://gitlab.com}"
+      },
+      "disabled": false
+    },
+    "mcp-bitbucket": {
+      "command": "node",
+      "args": ["packages/mcp-bitbucket/dist/index.js"],
+      "env": {
+        "BITBUCKET_USERNAME": "${BITBUCKET_USERNAME}",
+        "BITBUCKET_APP_PASSWORD": "${BITBUCKET_APP_PASSWORD}",
+        "BITBUCKET_URL": "${BITBUCKET_URL:-https://api.bitbucket.org/2.0}"
+      },
+      "disabled": false
+    }
+  }
+}
